@@ -7,19 +7,19 @@ powerstat() {
   local power
 
   msg="$(system_profiler SPPowerDataType)"
-  name="$(echo "$msg" | sed -n 's/^      Name: //p')"
-  power="$(echo "$msg" | sed -n 's/^      Wattage (W): //p')"
+  name="$(echo "$msg" | perl -ne 'print if s/^      Name: //')"
+  power="$(echo "$msg" | perl -ne 'print if s/^      Wattage \(W\): //')"
   power="${power:+${power}W}"
 
   printf 'Connected?: %s%s\nCharging?: %s\n공급 전력: %s\n\n' \
-    "$(echo "$msg" | sed -n 's/^      Connected: //p')" \
+    "$(echo "$msg" | perl -ne 'print if s/^      Connected: //')" \
     "${name:+ ($name)}" \
-    "$(echo "$msg" | sed -n 's/^      Charging: //p')" \
+    "$(echo "$msg" | perl -ne 'print if s/^      Charging: //')" \
     "${power:-N/A}"
 
   awk 'BEGIN { print "전력 변화: " ARGV[1]*ARGV[2]/1000000 "W = " ARGV[1]/1000 "A × " ARGV[2]/1000 "V" }' \
-    "$(echo "$msg" | sed -n 's/^      Amperage (mA): //p')" \
-    "$(echo "$msg" | sed -n 's/^      Voltage (mV): //p')"
+    "$(echo "$msg" | perl -ne 'print if s/^      Amperage \(mA\): //')" \
+    "$(echo "$msg" | perl -ne 'print if s/^      Voltage \(mV\): //')"
 }
 
 powerstat
