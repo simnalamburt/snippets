@@ -1,0 +1,4 @@
+#!/bin/sh
+# For Linux distributions like Arch Linux that don't have Claude Code in their
+# official package repositories.
+exec pnpm dlx @anthropic-ai/claude-code "$@"
